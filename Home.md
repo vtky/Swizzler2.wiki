@@ -11,7 +11,7 @@ Tested to work with:
 2. [Modifying The App](#modifying-the-app)
   1. [git clone https://github.com/vtky/resign.git](#modifying-the-app-1)
   2. [Install the App](#modifying-the-app-2)
-  3. [Have Fun!](#modifying-the-app-3)
+  3. [Running Frida!](#modifying-the-app-3)
 
 
 
