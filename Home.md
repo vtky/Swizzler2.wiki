@@ -2,6 +2,10 @@
 
 With stable jailbreaks becoming some sort of a rare commodity, anyone who wants to tinker with and understand what's going on with a mobile app may struggle to get a proper setup up and working. Especially if one wants to test the app on newer versions of iOS. Swizzler 2 and the guide in this wiki aims to help by detailing step-by-step on how to go about setting up and analysing a mobile app on a non-jailbroken iOS device.
 
+Tested to work with:
+* Frida 8.1 and above
+* iOS 9.0, 10.0, 10.1b3
+
 1. [Non-Jailbroken Device Setup](#non-jailbroken-device-setup)
 2. [Modifying The App](#modifying-the-app)
   1. [git clone https://github.com/vtky/resign.git](#modifying-the-app-1)
