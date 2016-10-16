@@ -2,7 +2,19 @@
 
 With stable jailbreaks becoming some sort of a rare commodity, anyone who wants to tinker with and understand what's going on with a mobile app may struggle to get a proper setup up and working. Especially if one wants to test the app on newer versions of iOS. Swizzler 2 and the guide in this wiki aims to help by detailing step-by-step on how to go about setting up and analysing a mobile app on a non-jailbroken iOS device.
 
-## Non-Jailbroken Device Setup
+1. [Non-Jailbroken Device Setup](#non-jailbroken-device-setup)
+2. [Modifying The App](#modifying-the-app)
+  1. [git clone https://github.com/vtky/resign.git](#modifying-the-app-1)
+  2. [Install the App](#modifying-the-app-2)
+  3. [Have Fun!](#modifying-the-app-3)
+
+
+
+***
+
+
+
+## Non-Jailbroken Device Setup <a name="non-jailbroken-device-setup"></a>
 
 There are somethings which you'll need for the setup to work properly,
 
@@ -13,13 +25,13 @@ There are somethings which you'll need for the setup to work properly,
   * CydiaSubstrate - Extract out the CydiaSubstrate binary in the following path of the deb `data.tar.lzma/Library/Frameworks/CydiaSubstrate.framework`
 5. [ios-deploy binary](https://github.com/phonegap/ios-deploy)
 
-## Modifying The App
+## Modifying The App <a name="modifying-the-app"></a>
 
 In order to get Frida or CydiaSubstrate working with the app you'll need to modify the app binary and insert new load commands. In this example I will use Frida, because it is much faster at instrumentation as compared to CydiaSubstrate.
 
 It is possible to use existing tweaks that make use of CydiaSubstrate, however it will require converting them into a dylib for insertion into the app binary. More on how to do that later.
 
-### 1. git clone https://github.com/vtky/resign.git
+### 1. git clone https://github.com/vtky/resign.git <a name="modifying-the-app-1"></a>
 
 _resign_ is an XCode project that will help easily modify a ipa file, include the new Frida or CydiaSubstrate dylibs and resign everything for you.
 
@@ -29,12 +41,15 @@ _resign_ is an XCode project that will help easily modify a ipa file, include th
   * Bundle Identifier
   * Signing Team
   * Deployment Target
-![](https://github.com/vtky/Swizzler2/blob/master/docs/resign_xcode_options.png)
+
+<img src="https://github.com/vtky/Swizzler2/blob/master/docs/resign_xcode_options.png" width="700px">
+
 4. Build it! `Product -> Build or Command-B`
 5. Your build will result in a .app file which can be found in the build folder of the _resign_ project
+
 ![](https://github.com/vtky/Swizzler2/blob/master/docs/resign_resulting_build_app.png)
 
-### 2. Install the App
+### 2. Install the App <a name="modifying-the-app-2"></a>
 
 There are 2 ways of installing the app, either through XCode or via ios-deploy
 
@@ -50,7 +65,7 @@ I prefer this because we will still need to use ios-deploy later on to get Frida
 1. `ios-deploy -b /path/to/your/new/resign.app -d`
 
 
-### 3. Have Fun!
+### 3. Have Fun! <a name="modifying-the-app-3"></a>
 
 In order for FridaGadget dylib to run properly and perform C/C++ function hooking, the app needs to be run with lldb _(unless you have the run-unsigned-code entitlement in your provisioning profile, if so, please ping me, I want to know how you got it)_
 
