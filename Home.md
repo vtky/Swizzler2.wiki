@@ -65,7 +65,7 @@ I prefer this because we will still need to use ios-deploy later on to get Frida
 1. `ios-deploy -b /path/to/your/new/resign.app -d`
 
 
-### 3. Have Fun! <a name="modifying-the-app-3"></a>
+### 3. Running Frida! <a name="modifying-the-app-3"></a>
 
 In order for FridaGadget dylib to run properly and perform C/C++ function hooking, the app needs to be run with lldb _(unless you have the run-unsigned-code entitlement in your provisioning profile, if so, please ping me, I want to know how you got it)_
 
@@ -76,3 +76,26 @@ There is another option in ios-deploy `ios-deploy -b /path/to/your/new/resign.ap
 If everything worked, you should see a log message
 
 `Frida: Listening on TCP port XXXX`
+
+Start Frida!
+
+```
+⚡ frida-ps -U
+ PID  Name
+----  ------
+1518  Gadget
+
+⚡ frida -U Gadget
+     ____
+    / _  |   Frida 8.1.0 - A world-class dynamic instrumentation framework
+   | (_| |
+    > _  |   Commands:
+   /_/ |_|       help      -> Displays the help system
+   . . . .       object?   -> Display information about 'object'
+   . . . .       exit/quit -> Exit
+   . . . .
+   . . . .   More info at http://www.frida.re/docs/home/
+
+[USB::iPhone::Gadget]->
+
+```
