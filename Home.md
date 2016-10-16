@@ -11,6 +11,7 @@ There are somethings which you'll need for the setup to work properly,
 3. Decrypted .ipa of the app you want to analyse
 4. [FridaGadget dylib](https://build.frida.re/frida/ios/lib/FridaGadget.dylib) or [CydiaSubstrate Binary](http://apt.saurik.com/debs/mobilesubstrate_0.9.6301_iphoneos-arm.deb)
   * CydiaSubstrate - Extract out the CydiaSubstrate binary in the following path of the deb `data.tar.lzma/Library/Frameworks/CydiaSubstrate.framework`
+5. [ios-deploy binary](https://github.com/phonegap/ios-deploy)
 
 ## Modifying The App
 
@@ -20,12 +21,30 @@ It is possible to use existing tweaks that make use of CydiaSubstrate, however i
 
 ### 1. git clone https://github.com/vtky/resign.git
 
-resign is an XCode project that will help easily modify a ipa file, include the new Frida or CydiaSubstrate dylibs and resign everything for you.
+_resign_ is an XCode project that will help easily modify a ipa file, include the new Frida or CydiaSubstrate dylibs and resign everything for you.
 
 1. Copy the .ipa that you want to modify into the ipa_to_resign folder.
 2. Copy dylibs you want inserted into the dylibs_to_insert.
+3. Change the following to suit your needs,
+  * Bundle Identifier
+  * Signing Team
+  * Deployment Target
+![](https://github.com/vtky/Swizzler2/blob/master/docs/resign_xcode_options.png)
+4. Build it! `Product -> Build or Command-B`
+5. Your build will result in a .app file which can be found in the build folder of the _resign_ project
+![](https://github.com/vtky/Swizzler2/blob/master/docs/resign_resulting_build_app.png)
 
+### 2. Install the App
 
+There are 2 ways of installing the app, either through XCode or via ios-deploy
 
+#### XCode
 
+1. `Window -> Devices`
+2. Select your iOS device
+3. Drag and drop the .app file into the _Installed Apps_ section of the devices window.
 
+#### ios-deploy
+I prefer this because we will still need to use ios-deploy later on to get Frida working
+
+1. `ios-deploy -b /path/to/your/new/resign.app -d`
