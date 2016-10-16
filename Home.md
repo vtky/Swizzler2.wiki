@@ -1,0 +1,31 @@
+# Swizzler 2
+
+With stable jailbreaks becoming some sort of a rare commodity, anyone who wants to tinker with and understand what's going on with a mobile app may struggle to get a proper setup up and working. Especially if one wants to test the app on newer versions of iOS. Swizzler 2 and the guide in this wiki aims to help by detailing step-by-step on how to go about setting up and analysing a mobile app on a non-jailbroken iOS device.
+
+## Non-Jailbroken Device Setup
+
+There are somethings which you'll need for the setup to work properly,
+
+1. iOS Developer Account
+2. XCode
+3. Decrypted .ipa of the app you want to analyse
+4. [FridaGadget dylib](https://build.frida.re/frida/ios/lib/FridaGadget.dylib) or [CydiaSubstrate Binary](http://apt.saurik.com/debs/mobilesubstrate_0.9.6301_iphoneos-arm.deb)
+  * CydiaSubstrate - Extract out the CydiaSubstrate binary in the following path of the deb `data.tar.lzma/Library/Frameworks/CydiaSubstrate.framework`
+
+## Modifying The App
+
+In order to get Frida or CydiaSubstrate working with the app you'll need to modify the app binary and insert new load commands. In this example I will use Frida, because it is much faster at instrumentation as compared to CydiaSubstrate.
+
+It is possible to use existing tweaks that make use of CydiaSubstrate, however it will require converting them into a dylib for insertion into the app binary. More on how to do that later.
+
+### 1. git clone https://github.com/vtky/resign.git
+
+resign is an XCode project that will help easily modify a ipa file, include the new Frida or CydiaSubstrate dylibs and resign everything for you.
+
+1. Copy the .ipa that you want to modify into the ipa_to_resign folder.
+2. Copy dylibs you want inserted into the dylibs_to_insert.
+
+
+
+
+
