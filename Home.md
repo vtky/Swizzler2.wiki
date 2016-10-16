@@ -48,3 +48,16 @@ There are 2 ways of installing the app, either through XCode or via ios-deploy
 I prefer this because we will still need to use ios-deploy later on to get Frida working
 
 1. `ios-deploy -b /path/to/your/new/resign.app -d`
+
+
+### 3. Have Fun!
+
+In order for FridaGadget dylib to run properly and perform C/C++ function hooking, the app needs to be run with lldb _(unless you have the run-unsigned-code entitlement in your provisioning profile, if so, please ping me, I want to know how you got it)_
+
+By installing the app with ios-deploy and the `-d` option, you will already be installing and starting the app for debugging. Nothing else needs to be done.
+
+There is another option in ios-deploy `ios-deploy -b /path/to/your/new/resign.app -m`. `-m` will skip the installation and just start the app for debugging.
+
+If everything worked, you should see a log message
+
+`Frida: Listening on TCP port XXXX`
