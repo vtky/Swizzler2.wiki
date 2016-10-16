@@ -6,6 +6,7 @@ Tested to work with:
 * Frida 8.1 and above
 * iOS 9.0, 10.0, 10.1b3
 
+###Table of Contents
 1. [Non-Jailbroken Device Setup](#non-jailbroken-device-setup)
 2. [Modifying The App](#modifying-the-app)
   1. [git clone https://github.com/vtky/resign.git](#modifying-the-app-1)
