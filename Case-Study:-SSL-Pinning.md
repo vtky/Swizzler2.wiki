@@ -6,7 +6,7 @@ The following is a walkthrough showing how to bypass SSL Pinning against an iOS 
 
 Scene: The iOS app has been decrypted, modified, resigned and repackaged using _resign_, and loaded onto my iOS 10.1b3 device. Burp proxy is running on my laptop and my iOS device wifi HTTP Proxy has been configured to point to my laptop.
 
-1. Start my app with the following command and just simply running Frida will result in not being able to see any SSL pinned traffic.
+1. Start the app with the following command and just simply running Frida will result in not being able to see any SSL pinned traffic.
   * `ios-deploy -b /Users/vincent/Desktop/ios/resign/build/Debug-iphoneos/resign.app -m`
   * `frida -U Gadget`
 
