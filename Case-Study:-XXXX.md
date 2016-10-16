@@ -1,1 +1,0 @@
-Holding page for a sample walk through of reviewing an iOS app
